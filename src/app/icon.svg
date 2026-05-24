@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <rect width="32" height="32" rx="6" fill="#06070f"/>
+  <!-- rising momentum curve -->
+  <path d="M4 25 C 10 24, 12 17, 16 14 S 24 6, 28 6" fill="none" stroke="#22e6d6" stroke-width="2.1" stroke-linecap="round"/>
+  <!-- diffusing nodes along the curve -->
+  <circle cx="9" cy="23.5" r="1.5" fill="#8b6dff"/>
+  <circle cx="16" cy="14" r="2.1" fill="#ff4d8d"/>
+  <circle cx="28" cy="6" r="2.3" fill="#ffb627"/>
+  <circle cx="28" cy="6" r="2.3" fill="none" stroke="#ffe0a0" stroke-width="0.7" opacity="0.9"/>
+</svg>

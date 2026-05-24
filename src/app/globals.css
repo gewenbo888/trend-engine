@@ -1,0 +1,108 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --void: #06070f;
+  --signal: #22e6d6;
+  --surge: #ff4d8d;
+  --pulse: #ffb627;
+  --synth: #8b6dff;
+  --ghost: #e9edf7;
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--void);
+  color: var(--ghost);
+}
+
+body {
+  background-color: #06070f;
+  background-image:
+    radial-gradient(ellipse 1080px 620px at 12% -8%, rgba(34, 230, 214, 0.13), transparent 60%),
+    radial-gradient(ellipse 960px 540px at 92% 2%, rgba(255, 77, 141, 0.11), transparent 62%),
+    radial-gradient(ellipse 1240px 760px at 50% 118%, rgba(139, 109, 255, 0.14), transparent 60%);
+  font-family: "Manrope", ui-sans-serif, system-ui, sans-serif;
+  letter-spacing: 0.004em;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection { background: rgba(34, 230, 214, 0.35); color: #eafffb; }
+
+.display { font-family: "Sora", ui-sans-serif, system-ui, sans-serif; font-weight: 700; letter-spacing: -0.018em; }
+.zh { font-family: "Noto Sans SC", sans-serif; font-weight: 500; }
+.label-mono {
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  letter-spacing: 0.26em; text-transform: uppercase; font-size: 0.62rem; color: #9bfaf1;
+}
+.mono { font-family: "JetBrains Mono", ui-monospace, monospace; }
+
+.signal-text {
+  color: #9bfaf1;
+  text-shadow: 0 0 24px rgba(34, 230, 214, 0.6), 0 0 70px rgba(15, 184, 196, 0.3);
+}
+.surge-text {
+  color: #ffa9c8;
+  text-shadow: 0 0 22px rgba(255, 77, 141, 0.55);
+}
+.pulse-text {
+  color: #ffe0a0;
+  text-shadow: 0 0 22px rgba(255, 182, 39, 0.5);
+}
+.synth-text {
+  color: #cabfff;
+  text-shadow: 0 0 22px rgba(139, 109, 255, 0.55);
+}
+
+/* holographic instrument panel — the terminal card */
+.holo {
+  background: linear-gradient(155deg, rgba(20, 24, 41, 0.7), rgba(8, 10, 18, 0.93));
+  border: 1px solid rgba(155, 250, 241, 0.11);
+  backdrop-filter: blur(10px);
+  transition: border-color 0.3s, box-shadow 0.3s;
+}
+.holo:hover { border-color: rgba(34, 230, 214, 0.4); box-shadow: 0 0 40px -16px rgba(34, 230, 214, 0.5); }
+
+/* spectrum divider across the four signal colors */
+.rule-trend {
+  background: linear-gradient(90deg, transparent, rgba(34,230,214,0.65) 16%, rgba(255,77,141,0.5) 44%, rgba(255,182,39,0.5) 70%, rgba(139,109,255,0.5) 90%, transparent);
+}
+
+/* faint grid backdrop — terminal feel */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(155, 250, 241, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(155, 250, 241, 0.04) 1px, transparent 1px);
+  background-size: 46px 46px;
+}
+
+/* animated dash flow for edges / propagation lines */
+@keyframes flow { to { stroke-dashoffset: -36; } }
+.flow { stroke-dasharray: 4 8; animation: flow 1.4s linear infinite; }
+
+@keyframes pulseGlow { 0%,100% { opacity: 0.45; } 50% { opacity: 1; } }
+.pulse-anim { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes drift { 0% { transform: translateY(0); } 50% { transform: translateY(-10px); } 100% { transform: translateY(0); } }
+.drift { animation: drift 7s ease-in-out infinite; }
+
+@keyframes riseIn { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+.rise-in { animation: riseIn 0.9s cubic-bezier(0.2,0.7,0.2,1) both; }
+.lang-fade { animation: riseIn 0.42s ease both; }
+
+/* scanning ticker */
+@keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+.ticker { animation: ticker 40s linear infinite; }
+
+/* slow rotation for radar sweeps / network rings */
+@keyframes spinslow { to { transform: rotate(360deg); } }
+.spin-slow { animation: spinslow 24s linear infinite; transform-origin: center; }
+
+/* blinking caret for terminal readouts */
+@keyframes blink { 0%,49% { opacity: 1; } 50%,100% { opacity: 0; } }
+.caret { animation: blink 1s step-end infinite; }
+
+::-webkit-scrollbar { width: 10px; background: #06070f; }
+::-webkit-scrollbar-thumb { background: linear-gradient(180deg, #141829, #1c2139); border-radius: 5px; }
+::-webkit-scrollbar-thumb:hover { background: #22e6d6; }
